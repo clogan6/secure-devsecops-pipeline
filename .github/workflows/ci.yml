@@ -50,6 +50,7 @@ jobs:
       - name: Trivy Docker Image Scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          trivy-config: security/trivy.yml
           image-ref: dso-app:${{ github.sha }}
           format: json
           output: trivy-report.json
