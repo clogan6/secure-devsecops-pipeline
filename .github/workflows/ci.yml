@@ -36,3 +36,29 @@ jobs:
       - name: Bandit SAST Check
         run: |
           bandit -r app/ --severity-level medium
+
+  container-security:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Build Docker Image
+        run: docker build -t dso-app:${{ github.sha }} .
+
+      - name: Trivy Docker Image Scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: dso-app:${{ github.sha }}
+          format: json
+          output: trivy-report.json
+          exit-code: '0'
+  
+      - name: Upload Trivy Report
+        uses: actions/upload-artifact@v7
+        with:
+          name: trivy-report-${{ github.sha }}-${{ github.run_id }}
+          path: trivy-report.json
+          if-no-files-found: error
+          retention-days: 27
