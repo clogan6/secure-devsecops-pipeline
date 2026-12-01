@@ -1,0 +1,411 @@
+
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/clogan6/secure-devsecops-pipeline/security/vex.json",
+  "author": "Secure DevSecOps Pipeline Project",
+  "role": "Project Maintainer",
+  "timestamp": "2026-11-29T12:24:00-08:00",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2025-69720"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/libncursesw6@6.5%2B20250216-2?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libtinfo6@6.5%2B20250216-2?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/ncurses-base@6.5%2B20250216-2?arch=all&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/ncurses-bin@6.5%2B20250216-2?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The ncurses library is present in the container, but no dynamically linked executables were identified in the inspected /usr/bin and /usr/sbin directories. The container does not expose an interactive terminal application as part of its normal service workload."
+    },
+    {
+      "vulnerability":  {
+        "name": "CVE-2026-119379"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The application does not use a SQLite database"
+    },
+    {
+      "vulnerability":  {
+        "name": "CVE-2026-119373"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Application does not use affected FTS5 functionality"
+    },
+        {
+      "vulnerability":  {
+        "name": ""
+      },
+      "products": [
+        {
+          "@id": "PURL"
+        }
+      ],
+      "status": "",
+      "justification": "",
+      "impact_statement": ""
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-119374"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The application does not use SQLite databases or invoke SQLite FTS5 functionality. Although FTS5 is enabled in the installed SQLite library, the application does not create or manipulate FTS5 indexes, nor does it perform the vulnerable operations."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-107494"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/openssl@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The application uses OpenSSL indirectly through Python, but its current configuration does not implement or accept QUIC connections. The vulnerable QUIC frame-queueing functionality is not exercised by the application's ordinary HTTP service."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-124709"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/openssl@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The application uses OpenSSL indirectly through Python, but does not implement QUIC or QUIC stream handling. The vulnerable QUIC stream functionality is not exercised by the application's ordinary HTTP service."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-76642"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/bsdutils@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1"
+        },
+        {
+          "@id": "pkg:deb/debian/libblkid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/liblastlog2-2@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libmount1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libsmartcols1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/login@4.16.0-2%2Breally2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1"
+        },
+        {
+          "@id": "pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The vulnerability requires a user-mountable /etc/fstab entry with specific X-mount options and an external mount helper workflow. The container's /etc/fstab contains no configured entries, and the application does not perform mount operations or invoke the affected mount workflow."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-78408"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/bsdutils@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1"
+        },
+        {
+          "@id": "pkg:deb/debian/libblkid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/liblastlog2-2@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libmount1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libsmartcols1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/login@4.16.0-2%2Breally2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1"
+        },
+        {
+          "@id": "pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Do not run nsenter --join-cgroup against untrusted targets until the affected util-linux packages are updated to a fixed version. This is an operational mitigation and does not mean the vulnerability has been patched."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-78409"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/bsdutils@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1"
+        },
+        {
+          "@id": "pkg:deb/debian/libblkid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/liblastlog2-2@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libmount1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libsmartcols1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/login@4.16.0-2%2Breally2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1"
+        },
+        {
+          "@id": "pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The vulnerability involves X-mount.subdir symlink traversal through a user-mountable fstab configuration. The container's /etc/fstab contains no configured entries permitting this workflow, and the application does not perform mount operations."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-78410"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/bsdutils@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1"
+        },
+        {
+          "@id": "pkg:deb/debian/libblkid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/liblastlog2-2@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libmount1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libsmartcols1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/login@4.16.0-2%2Breally2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1"
+        },
+        {
+          "@id": "pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The vulnerability requires a specific unprivileged bind-mount configuration using X-mount options in /etc/fstab. The container's /etc/fstab contains no configured entries permitting this workflow, and the application does not perform bind-mount operations."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-124851"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/libzstd1@1.5.7%2Bdfsg-1?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "fixed",
+      "action_statement": "Updated libzstd1 to the Debian security-fixed version 1.5.7+dfsg-1+deb13u1, rebuilt the container image, and rescaned to verify that the vulnerability is resolved. The currently image formerly contained version 1.5.7+dfsg-1."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-16742"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/libsystemd0@257.13-1~deb13u1?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libudev1@257.13-1~deb13u1?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The vulnerability concerns systemd-homed home-record signature verification. The container uses a conventional static application user and starts Gunicorn directly; it does not use systemd-homed or its home-record management functionality."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-54369"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/libacl1@2.3.2-2%2Bb1?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The application does not perform ACL management or invoke the affected pathname-based libacl operations on attacker-controlled paths. The presence of the ACL library does not result in the vulnerable functionality being exercised by the application."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-69720"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/libncursesw6@6.5%2B20250216-2?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/libtinfo6@6.5%2B20250216-2?arch=amd64&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/ncurses-base@6.5%2B20250216-2?arch=all&distro=debian-13.8"
+        },
+        {
+          "@id": "pkg:deb/debian/ncurses-bin@6.5%2B20250216-2?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The application and Gunicorn service do not use interactive terminal functionality or invoke ncurses. Inspection of standard executable directories did not identify ncurses-linked application executables. This assessment is limited to the current container workload."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-9538"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/perl-base@5.40.1-6%2Bdeb13u1?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The vulnerability concerns processing crafted TAR archive data through Perl Archive::Tar. The application does not process user-supplied TAR archives or invoke Perl archive-processing functionality."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-47273"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/setuptools@70.3.0"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "component_not_present",
+      "impact_statement": "Trivy associated setuptools with the image SBOM, but investigation using pip show and filesystem searches did not find setuptools in the final container filesystem. The component appears to be associated with the Python base-image build layer rather than an installed component in the final image. This discrepancy should be revisited if subsequent inventory evidence identifies setuptools in the image."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-114613"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/msgpack@1.1.2"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The detected msgpack implementation is vendored within pip. The application does not use MessagePack or invoke the affected parsing functionality, and its normal request-handling path does not process attacker-controlled MessagePack data."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-97687"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/urllib3@2.7.0"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The detected urllib3 implementation is vendored within pip. The application does not use urllib3 for outbound HTTP requests or configure HTTPS proxy connections. The affected proxy certificate-validation functionality is not exercised by the application's normal runtime."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-97689"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/urllib3@2.7.0"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The detected urllib3 implementation is vendored within pip. The application does not use urllib3 as an HTTP client or invoke its affected response-streaming and chunked-response parsing functionality. Gunicorn serves incoming HTTP requests and does not exercise these urllib3 HTTP-client operations in its normal application-serving path."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-6v7p-g79w-8964"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/msgpack@1.1.2"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The detected msgpack implementation is vendored within pip. The application does not use MessagePack or invoke the affected Unpacker functionality. The application's normal request-handling path does not process attacker-controlled MessagePack data."
+    }
+  ]
+}
