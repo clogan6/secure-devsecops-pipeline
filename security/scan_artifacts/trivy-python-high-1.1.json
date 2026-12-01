@@ -1,0 +1,1023 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a2290f-cdeb-79bc-9411-bd02df76b7b9",
+  "CreatedAt": "2026-11-29T12:47:11.339652541-08:00",
+  "ArtifactID": "sha256:a4a9366317cc2e8461b6d6e3e8832c21f9a9fb19e737dff20f2ad7c541809827",
+  "ArtifactName": "dso-app:1.1",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 141401088,
+    "OS": {
+      "Family": "debian",
+      "Name": "13.8"
+    },
+    "ImageID": "sha256:232ac36b63cdde19f0f5e9babb7da5a84883f82a3d5aed675b84dda9f7e7bd42",
+    "DiffIDs": [
+      "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+      "sha256:8bea222313c7296f62918d55ac0a8ed2750184bb9e2717dcf3bfb68d3195cc1c",
+      "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100",
+      "sha256:3223e9c6758174b7f807578b5dfb2d38592858e8c367abcc7aa6ff8ac614d66a",
+      "sha256:096fe75246048b375c3f762fd6aa5e549aacd7385219480fb3ebb26d266127c0",
+      "sha256:612845b1928803cbe62694681b293beb43014fb8939d9e7c94a0530c157b48f8",
+      "sha256:d06a6bc619572503efaa716377e298ebcbbdbc3676695ffd2dbcb6ff21234704",
+      "sha256:c465db9977bfb835f22de7445cec775dbc19ef9733e1bce3c5b60925d222316a",
+      "sha256:9a1398cc5821bd28fa97a467b743fc897037a40d18508f8698fc3943fb175396"
+    ],
+    "RepoTags": [
+      "dso-app:1.1"
+    ],
+    "RepoDigests": [
+      "dso-app@sha256:232ac36b63cdde19f0f5e9babb7da5a84883f82a3d5aed675b84dda9f7e7bd42"
+    ],
+    "Reference": "dso-app:1.1",
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2026-11-27T13:15:39.42121727-08:00",
+      "history": [
+        {
+          "created": "2026-11-23T00:00:00Z",
+          "created_by": "# debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'",
+          "comment": "debuerreotype 0.17"
+        },
+        {
+          "created": "2026-11-24T04:53:09Z",
+          "created_by": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-24T04:53:09Z",
+          "created_by": "ENV LANG=C.UTF-8",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-24T04:53:09Z",
+          "created_by": "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tca-certificates \t\tnetbase \t\ttzdata \t; \tapt-get dist-clean # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-11-24T04:53:09Z",
+          "created_by": "ENV PYTHON_VERSION=3.14.10",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-24T04:53:09Z",
+          "created_by": "ENV PYTHON_SHA256=de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-24T04:59:44Z",
+          "created_by": "RUN /bin/sh -c set -eux; \t\tsavedAptMark=\"$(apt-mark showmanual)\"; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tdpkg-dev \t\tg++ \t\tgcc \t\tgnupg \t\tlibbluetooth-dev \t\tlibbz2-dev \t\tlibc6-dev \t\tlibdb-dev \t\tlibffi-dev \t\tlibgdbm-dev \t\tliblzma-dev \t\tlibncursesw5-dev \t\tlibreadline-dev \t\tlibsqlite3-dev \t\tlibssl-dev \t\tlibzstd-dev \t\tmake \t\ttk-dev \t\tuuid-dev \t\twget \t\txz-utils \t\tzlib1g-dev \t; \t\twget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\"; \techo \"$PYTHON_SHA256 *python.tar.xz\" | sha256sum -c -; \tmkdir -p /usr/src/python; \ttar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz; \trm python.tar.xz; \t\tcd /usr/src/python; \tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \t./configure \t\t--build=\"$gnuArch\" \t\t--enable-loadable-sqlite-extensions \t\t--enable-optimizations \t\t--enable-option-checking=fatal \t\t--enable-shared \t\t$(test \"${gnuArch%%-*}\" != 'riscv64' \u0026\u0026 echo '--with-lto') \t\t--with-ensurepip \t; \tnproc=\"$(nproc)\"; \tEXTRA_CFLAGS=\"$(dpkg-buildflags --get CFLAGS)\"; \tLDFLAGS=\"$(dpkg-buildflags --get LDFLAGS)\"; \tLDFLAGS=\"${LDFLAGS:-} -Wl,--strip-all\"; \tarch=\"$(dpkg --print-architecture)\"; arch=\"${arch##*-}\"; \tcase \"$arch\" in \t\tamd64|arm64) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer\"; \t\t\t;; \t\ti386) \t\t\t;; \t\t*) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer\"; \t\t\t;; \tesac; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-}\" \t; \trm python; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\\$\\$ORIGIN/../lib'\" \t\tpython \t; \tmake install; \t\tcd /; \trm -rf /usr/src/python; \t\tfind /usr/local -depth \t\t\\( \t\t\t\\( -type d -a \\( -name test -o -name tests -o -name idle_test \\) \\) \t\t\t-o \\( -type f -a \\( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \\) \\) \t\t\\) -exec rm -rf '{}' + \t; \t\tldconfig; \t\tapt-mark auto '.*' \u003e /dev/null; \tapt-mark manual $savedAptMark; \tfind /usr/local -type f -executable -not \\( -name '*tkinter*' \\) -exec ldd '{}' ';' \t\t| awk '/=\u003e/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }' \t\t| sort -u \t\t| xargs -rt dpkg-query --search \t\t| awk 'sub(\":$\", \"\", $1) { print $1 }' \t\t| sort -u \t\t| xargs -r apt-mark manual \t; \tapt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \tapt-get dist-clean; \t\texport PYTHONDONTWRITEBYTECODE=1; \tpython3 --version; \tpip3 --version # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-11-24T04:59:44Z",
+          "created_by": "RUN /bin/sh -c set -eux; \tfor src in idle3 pip3 pydoc3 python3 python3-config; do \t\tdst=\"$(echo \"$src\" | tr -d 3)\"; \t\t[ -s \"/usr/local/bin/$src\" ]; \t\t[ ! -e \"/usr/local/bin/$dst\" ]; \t\tln -svT \"$src\" \"/usr/local/bin/$dst\"; \tdone # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-11-24T04:59:44Z",
+          "created_by": "CMD [\"python3\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-27T21:15:36Z",
+          "created_by": "WORKDIR /app",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-11-27T21:15:36Z",
+          "created_by": "COPY requirements.txt . # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-11-27T21:15:39Z",
+          "created_by": "RUN /bin/sh -c python -m pip install --no-cache-dir -r requirements.txt # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-11-27T21:15:39Z",
+          "created_by": "RUN /bin/sh -c adduser --disabled-password --gecos \"\" appuser # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-11-27T21:15:39Z",
+          "created_by": "COPY --chown=appuser:appuser app/ ./app/ # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-11-27T21:15:39Z",
+          "created_by": "USER appuser",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-27T21:15:39Z",
+          "created_by": "EXPOSE 5000/tcp",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-27T21:15:39Z",
+          "created_by": "CMD [\"gunicorn\" \"--bind\" \"0.0.0.0:5000\" \"app.app:app\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+          "sha256:8bea222313c7296f62918d55ac0a8ed2750184bb9e2717dcf3bfb68d3195cc1c",
+          "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100",
+          "sha256:3223e9c6758174b7f807578b5dfb2d38592858e8c367abcc7aa6ff8ac614d66a",
+          "sha256:096fe75246048b375c3f762fd6aa5e549aacd7385219480fb3ebb26d266127c0",
+          "sha256:612845b1928803cbe62694681b293beb43014fb8939d9e7c94a0530c157b48f8",
+          "sha256:d06a6bc619572503efaa716377e298ebcbbdbc3676695ffd2dbcb6ff21234704",
+          "sha256:c465db9977bfb835f22de7445cec775dbc19ef9733e1bce3c5b60925d222316a",
+          "sha256:9a1398cc5821bd28fa97a467b743fc897037a40d18508f8698fc3943fb175396"
+        ]
+      },
+      "config": {
+        "Cmd": [
+          "gunicorn",
+          "--bind",
+          "0.0.0.0:5000",
+          "app.app:app"
+        ],
+        "Env": [
+          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "LANG=C.UTF-8",
+          "PYTHON_VERSION=3.14.10",
+          "PYTHON_SHA256=de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032"
+        ],
+        "User": "appuser",
+        "WorkingDir": "/app",
+        "ExposedPorts": {
+          "5000/tcp": {}
+        },
+        "ArgsEscaped": true
+      }
+    },
+    "Layers": [
+      {
+        "Size": 81254400,
+        "Digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+        "DiffID": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698"
+      },
+      {
+        "Size": 4119040,
+        "Digest": "sha256:80b9c2d0e69f63ff2bf7683eec5ca8d9776a0cf48d3a83ab45b0241803bc0ef5",
+        "DiffID": "sha256:8bea222313c7296f62918d55ac0a8ed2750184bb9e2717dcf3bfb68d3195cc1c"
+      },
+      {
+        "Size": 38601728,
+        "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+        "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+      },
+      {
+        "Size": 5120,
+        "Digest": "sha256:4289ee8df4149e63b933624a15a0fc974f19ec722dd6ea21a34e6a0392c18473",
+        "DiffID": "sha256:3223e9c6758174b7f807578b5dfb2d38592858e8c367abcc7aa6ff8ac614d66a"
+      },
+      {
+        "Size": 1536,
+        "Digest": "sha256:68a2779a5bdbc75a8fd098f2e9e9cd96b13468e9c43b7d0879366aff0a1d0655",
+        "DiffID": "sha256:096fe75246048b375c3f762fd6aa5e549aacd7385219480fb3ebb26d266127c0"
+      },
+      {
+        "Size": 2560,
+        "Digest": "sha256:675f8afdaade68f28528aa32c72466db3da5b4e3fc563003d344ad7985f10270",
+        "DiffID": "sha256:612845b1928803cbe62694681b293beb43014fb8939d9e7c94a0530c157b48f8"
+      },
+      {
+        "Size": 17383936,
+        "Digest": "sha256:aad11369d3dc8bac737dc140fbae64eb1cdeb33b58dd964b99de6cfc29385cc7",
+        "DiffID": "sha256:d06a6bc619572503efaa716377e298ebcbbdbc3676695ffd2dbcb6ff21234704"
+      },
+      {
+        "Size": 22528,
+        "Digest": "sha256:92e571be50ea550d283cafecdb4641158ba8f1547e898394539bc70b97363c16",
+        "DiffID": "sha256:c465db9977bfb835f22de7445cec775dbc19ef9733e1bce3c5b60925d222316a"
+      },
+      {
+        "Size": 10240,
+        "Digest": "sha256:29831c1d6b7ed54ab85505236fc506d7e5169809684f26ee21f13e782614a048",
+        "DiffID": "sha256:9a1398cc5821bd28fa97a467b743fc897037a40d18508f8698fc3943fb175396"
+      }
+    ]
+  },
+  "Results": [
+    {
+      "Target": "Python",
+      "Class": "lang-pkgs",
+      "Type": "python-pkg",
+      "Packages": [
+        {
+          "ID": "CacheControl@0.14.4",
+          "Name": "CacheControl",
+          "Identifier": {
+            "PURL": "pkg:pypi/cachecontrol@0.14.4",
+            "UID": "92ba989e9a6d388d",
+            "BOMRef": "pkg:pypi/CacheControl@0.14.4"
+          },
+          "Version": "0.14.4",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "Name": "Flask",
+          "Identifier": {
+            "PURL": "pkg:pypi/flask@3.1.3",
+            "UID": "fcaf4bf5db5ac27c"
+          },
+          "Version": "3.1.3",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:aad11369d3dc8bac737dc140fbae64eb1cdeb33b58dd964b99de6cfc29385cc7",
+            "DiffID": "sha256:d06a6bc619572503efaa716377e298ebcbbdbc3676695ffd2dbcb6ff21234704"
+          },
+          "FilePath": "usr/local/lib/python3.14/site-packages/flask-3.1.3.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "Jinja2",
+          "Identifier": {
+            "PURL": "pkg:pypi/jinja2@3.1.6",
+            "UID": "24851449839b0b71"
+          },
+          "Version": "3.1.6",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:aad11369d3dc8bac737dc140fbae64eb1cdeb33b58dd964b99de6cfc29385cc7",
+            "DiffID": "sha256:d06a6bc619572503efaa716377e298ebcbbdbc3676695ffd2dbcb6ff21234704"
+          },
+          "FilePath": "usr/local/lib/python3.14/site-packages/jinja2-3.1.6.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "MarkupSafe",
+          "Identifier": {
+            "PURL": "pkg:pypi/markupsafe@3.0.4",
+            "UID": "5122ae7d0feb54fe"
+          },
+          "Version": "3.0.4",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:aad11369d3dc8bac737dc140fbae64eb1cdeb33b58dd964b99de6cfc29385cc7",
+            "DiffID": "sha256:d06a6bc619572503efaa716377e298ebcbbdbc3676695ffd2dbcb6ff21234704"
+          },
+          "FilePath": "usr/local/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "Werkzeug",
+          "Identifier": {
+            "PURL": "pkg:pypi/werkzeug@3.1.9",
+            "UID": "c9c8ed5079984875"
+          },
+          "Version": "3.1.9",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:aad11369d3dc8bac737dc140fbae64eb1cdeb33b58dd964b99de6cfc29385cc7",
+            "DiffID": "sha256:d06a6bc619572503efaa716377e298ebcbbdbc3676695ffd2dbcb6ff21234704"
+          },
+          "FilePath": "usr/local/lib/python3.14/site-packages/werkzeug-3.1.9.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "blinker",
+          "Identifier": {
+            "PURL": "pkg:pypi/blinker@1.9.0",
+            "UID": "d9bfb0b3eb5ce815"
+          },
+          "Version": "1.9.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:aad11369d3dc8bac737dc140fbae64eb1cdeb33b58dd964b99de6cfc29385cc7",
+            "DiffID": "sha256:d06a6bc619572503efaa716377e298ebcbbdbc3676695ffd2dbcb6ff21234704"
+          },
+          "FilePath": "usr/local/lib/python3.14/site-packages/blinker-1.9.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "ID": "certifi@2026.10.19",
+          "Name": "certifi",
+          "Identifier": {
+            "PURL": "pkg:pypi/certifi@2026.10.19",
+            "UID": "884a62206807688c",
+            "BOMRef": "pkg:pypi/certifi@2026.10.19"
+          },
+          "Version": "2026.10.19",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "Name": "click",
+          "Identifier": {
+            "PURL": "pkg:pypi/click@8.5.1",
+            "UID": "1be02a717c5fce5e"
+          },
+          "Version": "8.5.1",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:aad11369d3dc8bac737dc140fbae64eb1cdeb33b58dd964b99de6cfc29385cc7",
+            "DiffID": "sha256:d06a6bc619572503efaa716377e298ebcbbdbc3676695ffd2dbcb6ff21234704"
+          },
+          "FilePath": "usr/local/lib/python3.14/site-packages/click-8.5.1.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "ID": "distlib@0.4.2",
+          "Name": "distlib",
+          "Identifier": {
+            "PURL": "pkg:pypi/distlib@0.4.2",
+            "UID": "b74962a9de8108ee",
+            "BOMRef": "pkg:pypi/distlib@0.4.2"
+          },
+          "Version": "0.4.2",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "ID": "distro@1.9.0",
+          "Name": "distro",
+          "Identifier": {
+            "PURL": "pkg:pypi/distro@1.9.0",
+            "UID": "f15ba9403adf5faa",
+            "BOMRef": "pkg:pypi/distro@1.9.0"
+          },
+          "Version": "1.9.0",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "Name": "gunicorn",
+          "Identifier": {
+            "PURL": "pkg:pypi/gunicorn@27.0.1",
+            "UID": "263095767dd37ddd"
+          },
+          "Version": "27.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:aad11369d3dc8bac737dc140fbae64eb1cdeb33b58dd964b99de6cfc29385cc7",
+            "DiffID": "sha256:d06a6bc619572503efaa716377e298ebcbbdbc3676695ffd2dbcb6ff21234704"
+          },
+          "FilePath": "usr/local/lib/python3.14/site-packages/gunicorn-27.0.1.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "ID": "idna@3.18",
+          "Name": "idna",
+          "Identifier": {
+            "PURL": "pkg:pypi/idna@3.18",
+            "UID": "7db6ce4b664c7c70",
+            "BOMRef": "pkg:pypi/idna@3.18"
+          },
+          "Version": "3.18",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "Name": "itsdangerous",
+          "Identifier": {
+            "PURL": "pkg:pypi/itsdangerous@2.2.0",
+            "UID": "363a5d9217db893f"
+          },
+          "Version": "2.2.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:aad11369d3dc8bac737dc140fbae64eb1cdeb33b58dd964b99de6cfc29385cc7",
+            "DiffID": "sha256:d06a6bc619572503efaa716377e298ebcbbdbc3676695ffd2dbcb6ff21234704"
+          },
+          "FilePath": "usr/local/lib/python3.14/site-packages/itsdangerous-2.2.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "ID": "msgpack@1.1.2",
+          "Name": "msgpack",
+          "Identifier": {
+            "PURL": "pkg:pypi/msgpack@1.1.2",
+            "UID": "e43e94a450e8917b",
+            "BOMRef": "pkg:pypi/msgpack@1.1.2"
+          },
+          "Version": "1.1.2",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "ID": "packaging@26.2",
+          "Name": "packaging",
+          "Identifier": {
+            "PURL": "pkg:pypi/packaging@26.2",
+            "UID": "5b0ade30d8073dca",
+            "BOMRef": "pkg:pypi/packaging@26.2"
+          },
+          "Version": "26.2",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "Name": "pip",
+          "Identifier": {
+            "PURL": "pkg:pypi/pip@26.2.2",
+            "UID": "3b902b7fa5268eb9"
+          },
+          "Version": "26.2.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "FilePath": "usr/local/lib/python3.14/site-packages/pip-26.2.2.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "ID": "platformdirs@4.10.0",
+          "Name": "platformdirs",
+          "Identifier": {
+            "PURL": "pkg:pypi/platformdirs@4.10.0",
+            "UID": "f9509a513375d506",
+            "BOMRef": "pkg:pypi/platformdirs@4.10.0"
+          },
+          "Version": "4.10.0",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "ID": "pygments@2.20.0",
+          "Name": "pygments",
+          "Identifier": {
+            "PURL": "pkg:pypi/pygments@2.20.0",
+            "UID": "79ccddf32fcd570c",
+            "BOMRef": "pkg:pypi/pygments@2.20.0"
+          },
+          "Version": "2.20.0",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "ID": "pyproject-hooks@1.2.0",
+          "Name": "pyproject-hooks",
+          "Identifier": {
+            "PURL": "pkg:pypi/pyproject-hooks@1.2.0",
+            "UID": "759a0d8fd6913769",
+            "BOMRef": "pkg:pypi/pyproject-hooks@1.2.0"
+          },
+          "Version": "1.2.0",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "ID": "requests@2.34.2",
+          "Name": "requests",
+          "Identifier": {
+            "PURL": "pkg:pypi/requests@2.34.2",
+            "UID": "57aeb02e30a33d3d",
+            "BOMRef": "pkg:pypi/requests@2.34.2"
+          },
+          "Version": "2.34.2",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "ID": "resolvelib@1.2.1",
+          "Name": "resolvelib",
+          "Identifier": {
+            "PURL": "pkg:pypi/resolvelib@1.2.1",
+            "UID": "ec7eb14cc4a8550",
+            "BOMRef": "pkg:pypi/resolvelib@1.2.1"
+          },
+          "Version": "1.2.1",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "ID": "rich@14.2.0",
+          "Name": "rich",
+          "Identifier": {
+            "PURL": "pkg:pypi/rich@14.2.0",
+            "UID": "6e1bca2fb654bdf4",
+            "BOMRef": "pkg:pypi/rich@14.2.0"
+          },
+          "Version": "14.2.0",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "ID": "setuptools@70.3.0",
+          "Name": "setuptools",
+          "Identifier": {
+            "PURL": "pkg:pypi/setuptools@70.3.0",
+            "UID": "9ec0488f55d10bba",
+            "BOMRef": "pkg:pypi/setuptools@70.3.0"
+          },
+          "Version": "70.3.0",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "ID": "tomli@2.4.1",
+          "Name": "tomli",
+          "Identifier": {
+            "PURL": "pkg:pypi/tomli@2.4.1",
+            "UID": "e588426f4a38e4b1",
+            "BOMRef": "pkg:pypi/tomli@2.4.1"
+          },
+          "Version": "2.4.1",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "ID": "tomli-w@1.2.0",
+          "Name": "tomli-w",
+          "Identifier": {
+            "PURL": "pkg:pypi/tomli-w@1.2.0",
+            "UID": "1f43a1c1f306e1b2",
+            "BOMRef": "pkg:pypi/tomli-w@1.2.0"
+          },
+          "Version": "1.2.0",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "ID": "truststore@0.10.4",
+          "Name": "truststore",
+          "Identifier": {
+            "PURL": "pkg:pypi/truststore@0.10.4",
+            "UID": "2887464f317516a0",
+            "BOMRef": "pkg:pypi/truststore@0.10.4"
+          },
+          "Version": "0.10.4",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        },
+        {
+          "ID": "urllib3@2.7.0",
+          "Name": "urllib3",
+          "Identifier": {
+            "PURL": "pkg:pypi/urllib3@2.7.0",
+            "UID": "474508a51e605cd",
+            "BOMRef": "pkg:pypi/urllib3@2.7.0"
+          },
+          "Version": "2.7.0",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "AnalyzedBy": "sbom"
+        }
+      ],
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-114613",
+          "VendorIDs": [
+            "GHSA-j586-36cw-2gc2"
+          ],
+          "PkgID": "msgpack@1.1.2",
+          "PkgName": "msgpack",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/msgpack@1.1.2",
+            "UID": "e43e94a450e8917b",
+            "BOMRef": "pkg:pypi/msgpack@1.1.2"
+          },
+          "InstalledVersion": "1.1.2",
+          "FixedVersion": "1.2.3",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-114613",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:e2aa8fe55834433a330ef7c935a15e2dff480ba4080b365bb0fd2c1778d8eba6",
+          "Title": "msgpack: msgpack: Denial of Service via memory leak during map deserialization",
+          "Description": "MessagePack is the serializer implementation for Python msgpack.org. Prior to 1.2.3, the msgpack-python C extension (msgpack._cmsgpack) leaks a decoded map value when deserialization rejects a key with strict_map_key=True (the default). Repeated malformed inputs can cause unbounded process memory growth and denial of service in applications that deserialize attacker-controlled MessagePack data. Both unpackb() and the streaming Unpacker API are affected. The pure-Python fallback does not exhibit this leak in the reported tests. This issue is fixed in version 1.2.3.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-401"
+          ],
+          "VendorSeverity": {
+            "azure": 3,
+            "ghsa": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-114613",
+            "https://github.com/msgpack/msgpack-python",
+            "https://github.com/msgpack/msgpack-python/commit/620b0eb4c89cd72d4098564537624d9dbb2ce141",
+            "https://github.com/msgpack/msgpack-python/releases/tag/v1.2.3",
+            "https://github.com/msgpack/msgpack-python/security/advisories/GHSA-j586-36cw-2gc2",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-114613",
+            "https://www.cve.org/CVERecord?id=CVE-2026-114613"
+          ],
+          "PublishedDate": "2026-10-22T19:17:37.733Z",
+          "LastModifiedDate": "2026-10-23T21:17:21.823Z"
+        },
+        {
+          "VulnerabilityID": "GHSA-6v7p-g79w-8964",
+          "PkgID": "msgpack@1.1.2",
+          "PkgName": "msgpack",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/msgpack@1.1.2",
+            "UID": "e43e94a450e8917b",
+            "BOMRef": "pkg:pypi/msgpack@1.1.2"
+          },
+          "InstalledVersion": "1.1.2",
+          "FixedVersion": "1.2.1",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://github.com/advisories/GHSA-6v7p-g79w-8964",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:ba4e5de6164d7c9e0b1b28f9db8517f259b32d02232fcbf4f50e15bb030c5ed3",
+          "Title": "MessagePack for Python: Out-of-bounds read / crash on Unpacker reuse after a caught error",
+          "Description": "### Impact\n\nIf the Unpacker is used repeatedly after an error occurs, the process may crash with a SEGV.\n\nIf the Unpacker is used repeatedly to unpack untrusted input from external sources, it may be vulnerable to a DoS attack.\n\n### Patches\n\nv1.2.1\n\n### Workarounds\n\nUsers should create a new Unpacker instead of reusing the same Unpacker after an error occurs.\n\nApplying the above patch can prevent SEGV, but reusing the Streaming Unpacker after it has encountered an error will not yield correct data. If an error occurs during Streaming Unpacking, the Stream and Streaming Unpacker should be discarded.\n\nTherefore, this is not just a workaround but the correct solution. The above patch only prevents crashes from incorrect usage.",
+          "Severity": "HIGH",
+          "VendorSeverity": {
+            "ghsa": 3
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://github.com/msgpack/msgpack-python",
+            "https://github.com/msgpack/msgpack-python/commit/2c56ddb5d0025ed481d962c0f5d62d19dec7476d",
+            "https://github.com/msgpack/msgpack-python/releases/tag/v1.2.1",
+            "https://github.com/msgpack/msgpack-python/security/advisories/GHSA-6v7p-g79w-8964"
+          ],
+          "PublishedDate": "2026-06-19T21:42:55Z",
+          "LastModifiedDate": "2026-06-19T21:42:55Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-47273",
+          "VendorIDs": [
+            "GHSA-5rjg-fvgr-3xxf"
+          ],
+          "PkgID": "setuptools@70.3.0",
+          "PkgName": "setuptools",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/setuptools@70.3.0",
+            "UID": "9ec0488f55d10bba",
+            "BOMRef": "pkg:pypi/setuptools@70.3.0"
+          },
+          "InstalledVersion": "70.3.0",
+          "FixedVersion": "78.1.1",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-47273",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:6465381e2c7f7b23e2a0196b9838a6133df23fbdacd48a85be21b49a3a2a5465",
+          "Title": "setuptools: Path Traversal Vulnerability in setuptools PackageIndex",
+          "Description": "setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. A path traversal vulnerability in `PackageIndex` is present in setuptools prior to version 78.1.1. An attacker would be allowed to write files to arbitrary locations on the filesystem with the permissions of the process running the Python code, which could escalate to remote code execution depending on the context. Version 78.1.1 fixes the issue.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-22"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "amazon": 3,
+            "azure": 3,
+            "bitnami": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 2,
+            "photon": 3,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:P",
+              "V40Score": 7.7
+            },
+            "ghsa": {
+              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:P",
+              "V40Score": 7.7
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L",
+              "V3Score": 7.1
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2025:13578",
+            "https://access.redhat.com/errata/RHSA-2025:9940",
+            "https://access.redhat.com/security/cve/CVE-2025-47273",
+            "https://advisory.echohq.com/cve/CVE-2025-47273",
+            "https://bugzilla.redhat.com/2366982",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2366982",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-47273",
+            "https://errata.almalinux.org/9/ALSA-2025-13578.html",
+            "https://errata.rockylinux.org/RLSA-2025:9940",
+            "https://github.com/pypa/advisory-database/tree/main/vulns/setuptools/PYSEC-2025-49.yaml",
+            "https://github.com/pypa/setuptools",
+            "https://github.com/pypa/setuptools/blob/6ead555c5fb29bc57fe6105b1bffc163f56fd558/setuptools/package_index.py#L810C1-L825C88",
+            "https://github.com/pypa/setuptools/commit/250a6d17978f9f6ac3ac887091f2d32886fbbb0b",
+            "https://github.com/pypa/setuptools/issues/4946",
+            "https://github.com/pypa/setuptools/security/advisories/GHSA-5rjg-fvgr-3xxf",
+            "https://linux.oracle.com/cve/CVE-2025-47273.html",
+            "https://linux.oracle.com/errata/ELSA-2025-9940.html",
+            "https://lists.debian.org/debian-lts-announce/2025/05/msg00035.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-47273",
+            "https://ubuntu.com/security/notices/USN-7544-1",
+            "https://ubuntu.com/security/notices/USN-8010-1",
+            "https://www.cve.org/CVERecord?id=CVE-2025-47273"
+          ],
+          "PublishedDate": "2025-05-17T16:15:19.11Z",
+          "LastModifiedDate": "2026-06-17T09:27:38.827Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97687",
+          "VendorIDs": [
+            "GHSA-8988-9cw3-xx77"
+          ],
+          "PkgID": "urllib3@2.7.0",
+          "PkgName": "urllib3",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/urllib3@2.7.0",
+            "UID": "474508a51e605cd",
+            "BOMRef": "pkg:pypi/urllib3@2.7.0"
+          },
+          "InstalledVersion": "2.7.0",
+          "FixedVersion": "2.8.0",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97687",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:72b0cbf1626a8403ddb88b3f0cbb8ec2edc4853402e8ed691d7279d8826017ea",
+          "Title": "urllib3: urllib3: Traffic interception via HTTPS proxy TLS configuration override",
+          "Description": "urllib3 is an HTTP client library for Python. From 1.26.0 until 2.8.0, the proxy_ssl_context, proxy_assert_hostname, proxy_assert_fingerprint, ssl_context, cert_reqs, verify_mode, use_forwarding_for_https=True, and CERT_NONE configuration paths fail to remain separated because target-server TLS settings are incorrectly applied to the HTTPS proxy connection. The trigger is that an application uses an HTTPS proxy and configures target-server TLS settings that must remain separate from the proxy TLS handshake, including HTTPS forwarding with target-specific identity or credentials. Applying cert_reqs=CERT_NONE can overwrite proxy_ssl_context.verify_mode in place, and the mutation persists so later connections reusing the same context may connect to the HTTPS proxy without certificate verification. The attack mechanism is that an attacker intercepts and impersonates the HTTPS proxy after the effective proxy policy accepts the attacker's certificate. The impact is that the attacker can observe or modify forwarded traffic or receive a target TLS client certificate, while CONNECT tunneling still preserves the separate end-to-end target TLS connection. This issue is fixed in version 2.8.0.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-295",
+            "CWE-440"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+              "V40Score": 7.6
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+              "V3Score": 8.1
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+              "V3Score": 7.4
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:85930",
+            "https://access.redhat.com/errata/RHSA-2026:90494",
+            "https://access.redhat.com/security/cve/CVE-2026-97687",
+            "https://advisory.echohq.com/cve/CVE-2026-97687",
+            "https://bugzilla.redhat.com/2543245",
+            "https://bugzilla.redhat.com/2543255",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2543245",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2543255",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97687",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97689",
+            "https://errata.almalinux.org/9/ALSA-2026-90494.html",
+            "https://errata.rockylinux.org/RLSA-2026:85930",
+            "https://github.com/urllib3/urllib3",
+            "https://github.com/urllib3/urllib3/commit/07408cec79d1856d81bb42c74a904a24fdb9e465",
+            "https://github.com/urllib3/urllib3/commit/b6447295fff7b38fdffc67e0df9712d60cef3cc3",
+            "https://github.com/urllib3/urllib3/pull/5093",
+            "https://github.com/urllib3/urllib3/releases/tag/2.8.0",
+            "https://github.com/urllib3/urllib3/security/advisories/GHSA-8988-9cw3-xx77",
+            "https://linux.oracle.com/cve/CVE-2026-97687.html",
+            "https://linux.oracle.com/errata/ELSA-2026-92474.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-97687",
+            "https://ubuntu.com/security/notices/USN-8926-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-97687"
+          ],
+          "PublishedDate": "2026-09-29T16:17:18.517Z",
+          "LastModifiedDate": "2026-10-13T20:27:23.13Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97689",
+          "VendorIDs": [
+            "GHSA-vxq7-64xx-v4gw"
+          ],
+          "PkgID": "urllib3@2.7.0",
+          "PkgName": "urllib3",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/urllib3@2.7.0",
+            "UID": "474508a51e605cd",
+            "BOMRef": "pkg:pypi/urllib3@2.7.0"
+          },
+          "InstalledVersion": "2.7.0",
+          "FixedVersion": "2.8.0",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254",
+            "DiffID": "sha256:1d5b23e30cf63ea2c6cb303d3979cd0a8bd9e2c1ba62495189a4021d03885100"
+          },
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97689",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:e810929cbeeefe4e5558c71c008f17b94e50f34fbf402527339e52555ca80891",
+          "Title": "urllib3: urllib3: Denial of Service via unbounded memory allocation in chunk parser",
+          "Description": "urllib3 is an HTTP client library for Python. From 1.10.3 until 2.8.0, the HTTPResponse.read_chunked and HTTPResponse.stream methods can allocate unbounded memory because the streaming chunk parser buffers the chunk-size field until newline or EOF without a length bound. The trigger is that a malicious server returns Transfer-Encoding: chunked followed by a very long run of bytes without a newline. The attack mechanism is that a malicious HTTP server sends a very long unterminated chunk-size line. The impact is that unbounded memory allocation can exhaust the client process. This issue is fixed in version 2.8.0.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-770"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+              "V40Score": 8.9
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:85930",
+            "https://access.redhat.com/errata/RHSA-2026:90494",
+            "https://access.redhat.com/security/cve/CVE-2026-97689",
+            "https://advisory.echohq.com/cve/CVE-2026-97689",
+            "https://bugzilla.redhat.com/2543245",
+            "https://bugzilla.redhat.com/2543255",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2543245",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2543255",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97687",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97689",
+            "https://errata.almalinux.org/9/ALSA-2026-90494.html",
+            "https://errata.rockylinux.org/RLSA-2026:85930",
+            "https://github.com/urllib3/urllib3",
+            "https://github.com/urllib3/urllib3/commit/cd770b059b543be29298ea5c52afb0b1b090f5ed",
+            "https://github.com/urllib3/urllib3/releases/tag/2.8.0",
+            "https://github.com/urllib3/urllib3/security/advisories/GHSA-vxq7-64xx-v4gw",
+            "https://linux.oracle.com/cve/CVE-2026-97689.html",
+            "https://linux.oracle.com/errata/ELSA-2026-92474.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-97689",
+            "https://ubuntu.com/security/notices/USN-8926-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-97689"
+          ],
+          "PublishedDate": "2026-09-29T16:17:18.837Z",
+          "LastModifiedDate": "2026-10-13T20:20:06.95Z"
+        }
+      ]
+    }
+  ]
+}
