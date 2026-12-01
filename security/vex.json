@@ -55,19 +55,6 @@
       "justification": "vulnerable_code_not_in_execute_path",
       "impact_statement": "Application does not use affected FTS5 functionality"
     },
-        {
-      "vulnerability":  {
-        "name": ""
-      },
-      "products": [
-        {
-          "@id": "PURL"
-        }
-      ],
-      "status": "",
-      "justification": "",
-      "impact_statement": ""
-    },
     {
       "vulnerability": {
         "name": "CVE-2026-119374"
