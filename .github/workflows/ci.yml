@@ -51,6 +51,7 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           trivy-config: security/trivy.yml
+          trivyignores: security/.trivyignore
           image-ref: dso-app:${{ github.sha }}
           format: json
           output: trivy-report.json
@@ -63,3 +64,21 @@ jobs:
           path: trivy-report.json
           if-no-files-found: error
           retention-days: 27
+
+      - name: Enforce Vulnerability Policy
+        run: |
+          echo "Checking for High and Critical vulnerabilities..."
+
+          jq -r '
+            .Results[]?.Vulnerabilities[]?
+            | select(.Severity == "HIGH" or .Severity == "CRITICAL")
+            | "\(.VulnerabilityID) | \(.PkgName) | \(.Severity)"
+          ' trivy-report.json > high-critical-findings.txt
+
+          if [ -s high-critical-findings.txt ]; then
+            echo "Policy failed: High or Critical vulnerabilities found."
+            cat high-critical-findings.txt
+            exit 1
+          else
+            echo "Policy passed: No High or Critical vulnerabilities found."
+          fi
