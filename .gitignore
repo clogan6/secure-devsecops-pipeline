@@ -16,6 +16,6 @@ __pycache__/
 .vscode/
 
 # Terraform generated files
-.terraform/
+**/.terraform/**
 *.tfstate
 *.tfstate.*
