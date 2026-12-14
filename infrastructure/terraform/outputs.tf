@@ -10,7 +10,7 @@ output "created_file_content" {
 
 output "module_file_path" {
   description = "Location of the file created by the example module"
-  value       = {
+  value = {
     for name, instance in module.example_file :
     name => instance.created_file_path
   }
