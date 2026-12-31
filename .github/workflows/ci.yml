@@ -50,7 +50,7 @@ jobs:
       - name: Trivy Docker Image Scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          trivy-version: 'v0.77.0'
+          version: 'v0.77.0'
           trivy-config: security/trivy.yml
           trivyignores: security/.trivyignore
           image-ref: dso-app:${{ github.sha }}
