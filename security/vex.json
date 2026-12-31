@@ -383,6 +383,19 @@
     },
     {
       "vulnerability": {
+        "name": "CVE-2026-91094"
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/dpkg@1.22.22?arch=amd64&distro=debian-13.8"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The dpkg package management utility is installed in the container but is not invoked during normal application operation. The Flask application does not process, extract, or apply patches from Debian source packages and does not accept user-supplied Debian source packages. The vulnerable source-package extraction functionality is therefore not reachable through the application's current execution paths. The application runs under an unprivileged user."
+    },
+    {
+      "vulnerability": {
         "name": "GHSA-6v7p-g79w-8964"
       },
       "products": [
@@ -393,6 +406,74 @@
       "status": "not_affected",
       "justification": "vulnerable_code_not_in_execute_path",
       "impact_statement": "The detected msgpack implementation is vendored within pip. The application does not use MessagePack or invoke the affected Unpacker functionality. The application's normal request-handling path does not process attacker-controlled MessagePack data."
+    },
+    {
+  "vulnerability": {
+    "name": "CVE-2026-146838"
+  },
+  "products": [
+    {
+      "@id": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8"
+    },
+    {
+      "@id": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8"
     }
+  ],
+  "status": "not_affected",
+  "justification": "vulnerable_code_not_in_execute_path",
+  "impact_statement": "The affected glibc character-conversion functionality is associated with the CP1255 character encoding and the yi_US locale. The container currently provides only the C, C.UTF-8, and POSIX locales, and the application runs using C.UTF-8. The Flask application does not configure or use the affected yi_US locale or perform character conversions using CP1255. Consequently, the vulnerable locale-specific execution path is not reachable under the application's current runtime configuration."
+  },
+  {
+  "vulnerability": {
+    "name": "CVE-2026-119586"
+  },
+  "products": [
+    {
+      "@id": "pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8"
+    }
+  ],
+  "status": "not_affected",
+  "justification": "component_not_present",
+  "impact_statement": "The vulnerability involves the SQLite command-line utility's .recover functionality. The SQLite shared library is installed in the container, but the sqlite3 command-line utility is not present. The Flask application does not invoke the SQLite CLI, use the .recover command, or process user-supplied SQLite database files. The affected command-line functionality is therefore not present in the application runtime."
+  },
+  {
+  "vulnerability": {
+    "name": "CVE-2026-154739"
+  },
+  "products": [
+    {
+      "@id": "pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8"
+    }
+  ],
+  "status": "not_affected",
+  "justification": "vulnerable_code_not_in_execute_path",
+  "impact_statement": "SQLite and its FTS5 functionality are compiled into the installed SQLite shared library. However, the Flask application does not use SQLite databases, create or manipulate FTS5 indexes, or execute FTS5 queries. It does not accept or process user-supplied SQLite database files. Consequently, the vulnerable FTS5 query-processing functionality is not reachable through the application's current execution paths."
+  },
+  {
+  "vulnerability": {
+    "name": "CVE-2026-154740"
+  },
+  "products": [
+    {
+      "@id": "pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8"
+    }
+  ],
+  "status": "not_affected",
+  "justification": "vulnerable_code_not_in_execute_path",
+  "impact_statement": "SQLite and its FTS5 functionality are compiled into the installed SQLite shared library. The Flask application does not create or manipulate FTS5 indexes, execute FTS5 prefix-search queries, or otherwise use SQLite's full-text search functionality. It also does not accept or process user-supplied SQLite database files. The vulnerable FTS5 prefix-list processing functionality is therefore not reachable through the application's current execution paths."
+  },
+  {
+  "vulnerability": {
+    "name": "CVE-2026-159452"
+  },
+  "products": [
+    {
+      "@id": "pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8"
+    }
+  ],
+  "status": "not_affected",
+  "justification": "vulnerable_code_not_in_execute_path",
+  "impact_statement": "SQLite and its FTS5 functionality are compiled into the installed SQLite shared library. However, the Flask application does not create or manipulate FTS5 indexes, execute FTS5 MATCH queries, or use column-filtered full-text search functionality. The application does not accept or process user-supplied SQLite database files. Consequently, the vulnerable FTS5 position-list filtering functionality is not reachable through the application's current execution paths."
+  }
   ]
 }
