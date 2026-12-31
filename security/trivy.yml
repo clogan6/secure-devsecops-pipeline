@@ -1,5 +1,3 @@
 vulnerability:
   vex:
     - security/vex.json
-  with:
-    trivy-config: security/trivy.yml
